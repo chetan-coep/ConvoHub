@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env
+.env.production
+.env.local
+.env*.local
+/src/generated/prisma
+deleteUser.js
+backfill*
+deleteAllMessages.js
+clearDatabase.js
+uploads/

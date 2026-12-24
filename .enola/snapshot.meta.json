@@ -1,0 +1,1084 @@
+{
+  "repo_path": "C:\\ty\\PROJECTS\\full stack messagin web project",
+  "repo_label": "full stack messagin web project",
+  "generated_at": "2026-09-19T04:58:32Z",
+  "duration": "1.2423408s",
+  "extractors": [
+    "manifests",
+    "mdintent",
+    "typescript"
+  ],
+  "explainers": [
+    "cycles",
+    "layers",
+    "crossrepo",
+    "coverage",
+    "unused-routes",
+    "domain",
+    "query-loops",
+    "dead-methods",
+    "entry-points",
+    "messaging-coverage",
+    "god-class",
+    "hotspots",
+    "dependency-depth",
+    "exported-surface",
+    "complexity-outliers",
+    "intent",
+    "constraints",
+    "vendored-candidates",
+    "import-closure",
+    "package-metrics",
+    "dead-code",
+    "performance"
+  ],
+  "renderers": [
+    "llm_context"
+  ],
+  "file_hashes": [
+    {
+      "path": "Screenshot 2025-11-15 000157.png",
+      "hash": "e522376618f037e4c98de510c3edd11484ec916d192496d876c35f21e3c0194c",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/EXE.svg",
+      "hash": "51f5f9ae25eb156af9b2abb3e15eb0934c22f86c922d57bcf224058b9ff86cde",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/MDB.svg",
+      "hash": "ee8e5095c2fa0012d1b9447ff3c1d2c3d56824464a040b7f83179092a0d55829",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/MID.svg",
+      "hash": "284abcc971a43b30ddb0066b0a1867735917470c29046fc7d59ee4a7254e3cf2",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/WAV.svg",
+      "hash": "e296d9902b327fb6fd77f1efd97fa6cbf43931522fddc1573b43077db0f8e9c1",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/manifest.json",
+      "hash": "a6a89bd9166eb3f916f59c51a2e91a24372999cc2bde59280429932b3c777991",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/App.css",
+      "hash": "3f34e2dd7937b1aa5edf88f295dcc20f3efbc39c48030b2c89ea25512d5e1bd6",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/hooks/useNotifications.js",
+      "hash": "29f758295a893d3421831e3798997a504f27574a3921f40b9666f0aa0855dc47",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/DLL.svg",
+      "hash": "8293ff6b2467048a120bae86e7eae8ba7a8a5496c6eaa3318da6d530361eb5c2",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/EPS.svg",
+      "hash": "e354615f692a8bc00881ecc84ad9ece218208f8939b2c1019cf471d676048d8f",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/MOV.svg",
+      "hash": "bf3a37f3c1cd8813bc58b1174efc5fac06ef505ff0a3a4fbd9e5e5bf32d7a89c",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/RAR.svg",
+      "hash": "ff2379963ec719c33bf41731e0a70086db7715d61612586889b2781f972ebb79",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/App.test.js",
+      "hash": "f7784693194b8657d1bf70c37ea70f4a2d694c4566ec41550a8e650eb600aaa4",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/OTPVerification.css",
+      "hash": "c2757203969073267030af7f8ac8c534891853bb835339c5f88d1c9fd7dbb08e",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251105055733_add_chat_visibility/migration.sql",
+      "hash": "c63b8a68c44136a964d4b69a4b666d879a388c21c82a63ac01fb568de599e950",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251106143111_add_chat_pinned_status/migration.sql",
+      "hash": "f432659971bd37c59138fad59907a5cf5886f363a733cba743c044b25868c3d5",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/ContextMenuDemo.js",
+      "hash": "7139b06fd906e8218b88e426f4e5b494ab881fee3a56f761f7cfeff5dfe7d92a",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/MessageAvatar.js",
+      "hash": "412cef0bd0b55e71313faca4992aaa6a7392e19b2acb29f09d494c57c72a5932",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/ecosystem.config.js",
+      "hash": "4fd9522b49c1b4ec1ba743d2126fe2ac6a8e0e90f8aa1ddc4bcd215adfb22b62",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/upload.controller.js",
+      "hash": "b22337d011a6f23103fe2efc3677117dc2284349c3a68c22301f28c9d941ade1",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/auth.routes.js",
+      "hash": "b5f5bd563feca3c6711c71d6d5a7265e8c77d65bec75dce98ca647cf68cefb58",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/JAVA.svg",
+      "hash": "1f111ca610e9ee055e3cce8c8ec5d592d8626d03cddeae3c660bf16a5b09a79d",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/TIFF.svg",
+      "hash": "1a269e83a261735af9a885a3aac98b9b1cd630b39ee4cdf19b9020b3ee9646c7",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Register.js",
+      "hash": "80356830be8fcece8bd238fe59950e918f90e2ac55e04ecee061ab6c563b8aee",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/package-lock.json",
+      "hash": "5150b9a6a46c3a0c1cad67a6cd4d2f1695435a73bedd3af08f1e64be46fe26ec",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/prisma.code-workspace",
+      "hash": "08e570e379c46021e69af56de1fea81b919ba9a2d01f677c77c811438b3c134b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/ContextMenuDemoAdvanced.js",
+      "hash": "3ff5a6f24c475ccd2366d4b1fc8eca03372f39ad52fa47d26ec4ce1e90f43262",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251106154528_change_message_text_type/migration.sql",
+      "hash": "96f3430d6f03193c46adc1d208936e6fb0d967c45d2ff01f879ca2242539406d",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/.gitignore",
+      "hash": "1f5fc2ced28f29a364190118df01e5770b7c92d60b1f91b0bad4a2cca0f0279a",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/ChatHome.js",
+      "hash": "4876346690742e934a06a2a3ba9fcc0b985712d7a49b12d4169f36c7f104bc7b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/ForgotPassword.css",
+      "hash": "92b97b5ca48eec5d1e0780a64002692eee914cab4797adb293ac281e1aa0da7b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/Login.css",
+      "hash": "6c40f4d356a20f105fc867deafc8081b9a8ab27dde0ab8687c8181a280f11be4",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251101181506_init/migration.sql",
+      "hash": "ed5be66ffb3c6a54266956312143127593ecf6a3bb079a58aede2957c4c618fc",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/AI.svg",
+      "hash": "062b8758edddb23738e057f3de70ab364f513f0d19dcd351864ebd286b6aa1ac",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/PPT.svg",
+      "hash": "2dfa29998faf1ecb3074bf883f0e2ea0ca76c0c95aec8cea201909f2e5fe0d21",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ChatInfoModal.css",
+      "hash": "0263fc6c7e485b882a2b101f30dbc41771a1941171644d9fb2bce2fdda76a689",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/logo.svg",
+      "hash": "6000b0e9b0b05b3f112de04f0d039768a1db63588ff9b6ef7099dbd71632f383",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/styles/theme.css",
+      "hash": "352e078a2fc1ef829bc4f0919131a540815bfee0cad4beb9efef26ee3f74e0e9",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "Screenshot 2025-11-14 235836.png",
+      "hash": "1c31a1831a180e81d4042a6946cc81bccdc2b3f5eb7c2d29fc7413fd4bdaaf3f",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/RSS.svg",
+      "hash": "b7421efc97e0e6642c209d40b001ef81d0e85c1d50dffd0b2e0e733a33fc0a14",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/index.html",
+      "hash": "3a920489c84df8b86b30bab1f13014b813e28c6ef9ece8fcf1ce41d67f093835",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/NotificationSettings.jsx",
+      "hash": "70cdb71c58b0dfbdc68e1cf7e7eb7f6c4de7dd52de28c2819b7facc5e518191c",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/SystemMessage.js",
+      "hash": "c9d92aebdde07ccd7f8c676842a391ce08153a0d2df1dd7074d8fdb4e63b312f",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/TypingIndicator.js",
+      "hash": "4f58fdcea8d71a2cc2a6a903bb46c24af581f668b9e988d7c7225ae6523b3f0c",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/hooks/useFileUpload.js",
+      "hash": "766647ada35ee4fb45384092b6b4a9d6197a23ecdad6f818367da4bd9dd693f3",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/index.css",
+      "hash": "57c7552660557d184665f9f710eb509d2e8635afa096e5bcc51e866d7a531412",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/WMA.svg",
+      "hash": "54c28dd6a5753e95f8f0d60b8388325c863faa5c27e77bd8bafa0cee3fdab895",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/logo192.png",
+      "hash": "c386396ec70db3608075b5fbfaac4ab1ccaa86ba05a68ab393ec551eb66c3e00",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/App.js",
+      "hash": "7e93e6ca3b731913a74680868a606008e42e44a1f858de8ef29886e4ed99444e",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/MessageStatusIndicator.js",
+      "hash": "7ceab339195803556398d2a85c6e8f27ab83d2b88c2c74488b815b5a826b1256",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/hooks/useToast.js",
+      "hash": "a3c8e1fdf73013d76f63f61725c84a9d217f06289de12997bbda412a49b9d9c8",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/index.js",
+      "hash": "ddd80cff5c72c91b44d5660ee58b3aa245fd58fc5397e91b5cc9e0aa72f4a2f0",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/README.md",
+      "hash": "41d53b55ad5ba32ce81a3f502856084a46023c58c8cd20ba7ce59c081c729363",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/message.controller.backup.js",
+      "hash": "f9e717b3084e27689177f335a9f0aeba54b59271678a9fd829c778e43effbb15",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/AVI.svg",
+      "hash": "f4e2c9a46b9d6b5cb360069aa36de8a7b1f1b724258453db8300f7e9b4837938",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/FLV.svg",
+      "hash": "5f179ec07e03bfed9d6ab151eab3aeb0369f97b894548c916ea51416cc1017be",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/code.svg",
+      "hash": "f39bb44d781362f900ae870a9071a617fadbf5efc5964b97d27a865650e5d9b7",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ChatInfoModal.js",
+      "hash": "37d1397acacd7bbed1375b9a4b1762aa19822340e8cd2b91d5e17e6fe56b3df8",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/config/api.config.js",
+      "hash": "5791c378c88f50ed02fed1a1c1fbacbf76d60cfc26643c13030160dc9b1b7688",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/ForgotPassword.js",
+      "hash": "796235bd777cb5152c57df922e0dbc242d3a88d7eec1ef1b651e5ecda787c7e8",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/prisma/schema.prisma",
+      "hash": "c3ef29a6c8f0a1579fdc9bbb0dfe17e639fd96ca364c54481953fa8a3c94b026",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "ConvoHub-Chat-Messaging-Application.pptx",
+      "hash": "c39159b60dd71436857adec1a67701cf0c1c6956143ee3711038c515ea2454ca",
+      "mod_time": "2026-09-14T04:10:09Z"
+    },
+    {
+      "path": "Documentation.pdf",
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mod_time": "2026-09-14T04:09:32Z"
+    },
+    {
+      "path": "client/deploy.ps1",
+      "hash": "6b590fc88ca70a7300df9fae2776204db822ae855394a0bff40f3b7b4b7caded",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/ISO.svg",
+      "hash": "59c117c64ee84174a3e790b83cf072d4ecac1657732f9bd6db1ba78cb340252f",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/MP4.svg",
+      "hash": "93bb0bd01635c43f60e40e8cfd6222c6478f9bfe5007e82c8672e55b1af291ef",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/PageHeader.js",
+      "hash": "30d4a6b0c034f6190e461312337ad495a3b1f681da278d8d8d969b190fdc8eeb",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/setupTests.js",
+      "hash": "22583759d0045fdf8d62c9db0aacba9fd8bddde79c671aa08c97dcfd4e930cc6",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251105134218_add_push_notifications/migration.sql",
+      "hash": "e1b2006ee3484c4919030e261fdfb4364dcaba7c27987a19be83d6801cad7118",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/file.svg",
+      "hash": "0675612831374ec1afb3c4959668b6b5b654596222cb5e97866f526b086ebfa9",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ContextMenuDemoAdvanced.css",
+      "hash": "45b8df1032a47f904038a5b78d7593820286e9220262ba993d5a0f1a9772ad26",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/PageHeader.css",
+      "hash": "58f7b04567e25b6ad9db110dab9fea57b43242165728b34ab8409f9a8197625e",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "desktop.ini",
+      "hash": "d6f1dc7c46f7def8946ea9e0576260827e455b0cc6466812119fe18d37038de3",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/.mocharc.json",
+      "hash": "a556211fa9649c8cf44675decb12428c4906ce2675e5df7fd5ed19d8bb071277",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/SVG.svg",
+      "hash": "da6b87bcb77538ef0a396dd8a3e73e3f12be799148a91738b8cecfd94ca4e647",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/BottomTabBar.js",
+      "hash": "9ff4862dff6e8689b8d3375a3d74356c61604577423b15a692ea9d71c30bb2b9",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ConfirmationBox.css",
+      "hash": "e7d58b57fc08744906937ccdc597bd4b3da7b573b286da4b93223c233c960013",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Profile.js",
+      "hash": "52c5d702ea56d6997b0325649efae99b42e7801060ceb70cdcf5ffbd2639994f",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/fileIcons.js",
+      "hash": "5c689cecd6b66bf2fa104eff159a2e6fe5b194d0437087f53197115366fc193a",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/fileLogos.js",
+      "hash": "a794500a7d7e3e0e04e4894a9a0ed1dc5e6210251d1b71697bf4cd223e4be5a1",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/message.controller.js",
+      "hash": "7cac676c7c2e980d995ea8727f138aea87456e1e48d525dc2ce2f97bd85e6a27",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/package-lock.json",
+      "hash": "b7440ddc49946096b8ee0c1e08db0e84d9cbbf8abfd53f4fbe05069d046715c6",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/badge-72x72.svg",
+      "hash": "8ccc2bcfee02427a94eab2c570a3feccc2ed3acf820ca206760aa70bfc63caf8",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/CRD.svg",
+      "hash": "b643b47321f9d44027bf3170962cd33da184e749b833b17233803108d3a66b45",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/HTML.svg",
+      "hash": "f51a7d2c363aa7175b281816a5b7aba9031b7cfec54a1a1a2f6fc8a6d71d9699",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Appearance.css",
+      "hash": "0faedb70a4cb62dea4279ce3239f6598978a65987097e5903cb2e2709e12d075",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/ChatHome.css",
+      "hash": "0628bc1e71b0c02f2058c86b8a80b4460c99c0449a6862ca856c97f3408bb4af",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/user.controller.backup.js",
+      "hash": "8bd8d50e4e8ad435df869e44512d2fbb0875f985fda55feccc095fd3a3bc0c0f",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/.gh-pages-timestamp",
+      "hash": "f6eb75394a329b5e810e12ff490da67d2fd3439ce9163e330aa0de8cc2c15306",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/PNG.svg",
+      "hash": "595ee8c72238c10e518373647808b0bf056ab6b271e0cbd30bf1f4034440fa5b",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Login.js",
+      "hash": "1b3c54e9ffcdac23a10dff7c48163c277eace03b101f7aca05cb95310a5b2529",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/socket.js",
+      "hash": "fe29f6c36a12bc457dc886ecebaea132f288bff90844007105de44bdb4f40bc0",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/upload.routes.js",
+      "hash": "b2a397d9514c5ad62419e6d0ea7c9919a330e7baa85348a02dedf19f50b94c91",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/services/notification.service.js",
+      "hash": "72243fad3d323c49909623ba7ccc310ca562c7ed6454348a0d14db518f1f3044",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/MPEG.svg",
+      "hash": "9504125f79224e0425f052baf971768cf8e38ad20788c1cf2f98865fd9687f77",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/CreateGroupModal.css",
+      "hash": "f7fdb50d20ac6cc949652712e14be8dc2a7e7c991bfbaf2e5cfeb44014b0400e",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251104110056_add_message_visibility/migration.sql",
+      "hash": "5d3212c7924ed715e720511885885d82f4165c7202fcdb17d04c8fcc9d658c8c",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/auth.controller.js",
+      "hash": "c2623d388fbed6e6f1c5096fa135dc300df08747e507ed3a04ce2b46da46962d",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/services/otp.service.js",
+      "hash": "9f491398d7150a904110f16b780f6697811a056bc68dc6a1fff4f286e4c19940",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/DOCX.svg",
+      "hash": "e052d38238f397dd76ffd6bc584a881ad41d1eb091cbec266c5bc39f6595d686",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/DWG.svg",
+      "hash": "d5b116d7a6ec891dd6f003292db96eb236d40f64142145dfca64f8f6326b1f5e",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/TXT.svg",
+      "hash": "c609ce2ecdfe8ddb896735c5d1f044f6f55a8514f6f250e77613b81f5f4418cb",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/ZIP.svg",
+      "hash": "d0e1ecec4413314efa029c16fa974255f50e381440fe33d2dd80f94b6fabd7f1",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/icons/open.svg",
+      "hash": "b9a917fc9481c2950e3bdce261f98adf91ddd89cf6f0fee36f2751cf0bf6ca55",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/robots.txt",
+      "hash": "90d24bc3bf698ac1e173739502298ccca72adf1f564fab05f484b8c48d1cadd2",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ContextMenuDemo.css",
+      "hash": "764eaa103e398829274cd940cf212dce6dd05e976e3cac5ea82f53508a8b011e",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/NotificationSettings.css",
+      "hash": "65e47e7aa6b914efcec7323096e6bc91414ba39272516a0aeb051a53314515d1",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/BlockedUsers.css",
+      "hash": "99fc86631ed0a3b1aed17d08f3a332856501c81b5332643ae516f948f822893c",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/dateUtils.js",
+      "hash": "33d9bcf50c04e883152aac78482407990ffad0ad6461650b58ab5d6c408e031c",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/notification.utils.js",
+      "hash": "c6b56236b99391cfcead05e5086a450e838a3ecc60e3015e6821f73b01c8f42a",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "intro.pdf",
+      "hash": "6d7f675633a9a430d91ee38e4f386b611e971ad7e45c2f2e677f7f3c040d0f2d",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/.gitignore",
+      "hash": "802f1be10106a0226ead32cd9b74b9bb7420cf6963ef67f629ef55324f4f96bc",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/deploy.sh",
+      "hash": "c53a19a565d41d7ff97cc9dc8958a34bfea7c0192ea403b4e48a1308b3e60edc",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251106120659_change_message_text_type/migration.sql",
+      "hash": "4f29a84c5dabb0243d7b82610738ab47a434449b96718218fe519a9efe05e518",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/prisma/migrations/20251107124150_add_reply_forward_in_message/migration.sql",
+      "hash": "5182cbf283f5a3f6fcd1a6286d34aea4ae9bcdddf409ec74071d3c37d9a97e53",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/ChatWindow.css",
+      "hash": "bad6e4e82701b578526556e173592eeea643c9e357afc0b066af7008f808bfa1",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/ResetPassword.css",
+      "hash": "386da13d013722f0ecbf04dcc7dfe73461cf84850d2d1a01b59762b0edf76bc8",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/Settings.js",
+      "hash": "02d1d686274db48fee6c3cdf2cd1211a57a2744023ce791d7097ff4397e6b1e1",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "domicile certificate.pdf",
+      "hash": "080f11061be37e0fd43925077b7b0b97b4167499f1519cc1f955847802d92ea9",
+      "mod_time": "2026-09-18T06:47:18Z"
+    },
+    {
+      "path": "server/src/controller/notification.controller.js",
+      "hash": "782a7e2f7b423483268df65048c5df12d663605e2fa54f8efca2163c4f25b5b7",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/chat.routes.js",
+      "hash": "7f683148171eb228f2071ff5372a1d4e42348b61719d25075a84f44f7fe53179",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/message.routes.js",
+      "hash": "0316fc668cc4e1afdd99f7cd78200a944bae6eb97290193ef7dcdbe1a4b6be61",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/DOC.svg",
+      "hash": "19b32eb76e6d8132df2319e260de3c583b8b8c69a60b0d255f8afaf60f17bf19",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/UpdateGroupInfoModal.css",
+      "hash": "e4a7dd3f0c4a83b92c4aaa89f766ce64ddf5daca8e8db28c0ced915736e72c9b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/UserProfile.js",
+      "hash": "9de53a89748d5531ddc0ea960d45d9d03827b0730bf0901ddde45abb6db26056",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/sidebarWidth.js",
+      "hash": "6ddea2d50a202cc3720c3370de5830db5fe6d15e8fbc7cad617975b0ae9cea05",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/chat.controller.js",
+      "hash": "439a88097af53c40df9e0db9457e9cd3dda4503b2f73cdc9e1ad1291c80bed16",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/chatVisibility.routes.js",
+      "hash": "a95cad2d4af2163f48e741dfad8a1208ea80849484c675482028e90636f9eef9",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/user.routes.js",
+      "hash": "83132c8326c87750e5e4644153343a223e892a4245681934a1667d6b2e650ddd",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/.github/workflows/deploy.yml",
+      "hash": "20b32be54674d350c930b0b757a65961cc3bcf0c170a53a61821aeb3ec9b222c",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/PSD.svg",
+      "hash": "739a6131ccca907387591ad955132ad16ce684e13f18ac4b56fbcbf33bef2d1b",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ContextMenu.js",
+      "hash": "4de5d60d4706c3d2ad5ef53c2b75b05173633027e70ca60eb3a1053375fbed87",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/CreateGroupModal.js",
+      "hash": "0e04179fb4f9cef53434365e7270fd71f2be4bdf4256a9a6e7ec45134f10001f",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/MessageBubble.js",
+      "hash": "c73a06921d3fd4f7a5dcb190e8c0282098a5f88b1aeea5db85b8640f64dca2a5",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/UpdateGroupInfoModal.js",
+      "hash": "a5210d427dcf3ef137dd44705c2ec0a86abcd1960ceee17b8ecc89a561d41ed4",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/package.json",
+      "hash": "b8ec1ac1ad6d7c2f1a41cc779c56c63a8e29945bd1743686c94b621c41d7f431",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/README.md",
+      "hash": "312d290cdadd618bb33de8b79fc9e4a6ace819e2c3a1922cac759a5a008c3e4b",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/XSL.svg",
+      "hash": "7b65eb679b315d7432bb4d3471b4742db93e23be4f65fa4ac10697b7b5f5e61b",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/logo512.png",
+      "hash": "9ea4f4da7050c0cc408926f6a39c253624e9babb1d43c7977cd821445a60b461",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/BottomTabBar.css",
+      "hash": "d892d288903d135cadb5655679db0dfed87ee47c87405e505d28c32200288669",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ContextMenu.css",
+      "hash": "0347e4a3e229ccfeff65e3ccd5af1a397cc69f0fabe7107418c8fc04f363e209",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/hooks/useContextMenu.js",
+      "hash": "a3309c831ee1232402e71c71bca909afff9ac3b2a2237632bb0b5d5ce7f79103",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/hooks/useResponsive.js",
+      "hash": "adcc74bdadacdd985dc181f41af2687d64ca188343d9b450bbb42b00ea9c18c7",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/utils/apiClient.js",
+      "hash": "ead205fd7af9c855447649b27434bf426ee3773310c6ef1618a3d31c7b536074",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/AttachmentPreview.js",
+      "hash": "bbe251e32b9592b0055e74399d3f0bf509dd473de5c887f4f42772ce5f2b2c1e",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/NotificationCenter.css",
+      "hash": "4ad541f48ae716b98a6bb5692d74e1adc65f0847f08d406d0809de726b634b04",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Settings.css",
+      "hash": "bb47ed4e27e3d77961541db917f29855e4a0eb94f88410a0015245d529f10ea1",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/reportWebVitals.js",
+      "hash": "714851669856152806c289f9aac6240b414bbac50c60ee4f7e6247f31eac0c1c",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/prisma/migrations/migration_lock.toml",
+      "hash": "2af88c61808da511e8e7c9473df57bfbd81684b7f0f72309a9d2bdbf8aaf2dbb",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/CSV.svg",
+      "hash": "e406cef694bdf448ca29d050778aeb50b281463ef9ec448b7a772348a57aca1c",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/RAW.svg",
+      "hash": "4dc5443cb95315c92d75584caa8aaacb59af06862e61b686a85a2b0fa8723e4d",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/AttachmentPreview2.js",
+      "hash": "cba05f709a95539fbb62f4b4aa043849a870f916d320364e99963a0d8cad0a27",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "server/src/config/upload.js",
+      "hash": "74364b59399da054dfbc5531b2d674b195f7c873ec3c5255d3b56667c5ed9854",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/PS.svg",
+      "hash": "243279689c96ad324c5620fc793d1df9e7a479eb0cb377794b01c78c4029051f",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/Toast.js",
+      "hash": "a5dfb90699c709ade3c19fd19ed282f306380aa6710f2ce37e158043cc2c0c4b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/BlockedUsers.js",
+      "hash": "50ca99d97d48f0f717fbf3e861d07b9fb9e0da617a27cdd749041f7d6fb9cc72",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/OTPVerification.js",
+      "hash": "ad9f4a7b8710d36d7489f3e587da3773c7ccc104d3c0d8991a3998bf11cba816",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/chatVisibility.controller.js",
+      "hash": "4fea25b30d7e1f05ad31a441545f6b1f912e482d94b7189d6e374dec45724531",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/services/jwt.service.js",
+      "hash": "bee0474b7c71ddfc83b1ce212531264beaddea113c4e9a738b4d6c5445dfeb9c",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/package.json",
+      "hash": "6fbda51438d62a585d166b537bcc39cd5ec9093e1c4b30b07f25182f3e35f151",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/BMP.svg",
+      "hash": "f043faac2e356310a5c448554f0b4a760208a336f0ec28314f295a6aaec19531",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/GIFF.svg",
+      "hash": "192bb23806009b6322d9b05e15da8de6fe36faad6f7cb851170fd869e87a2da2",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/MP3.svg",
+      "hash": "a46b4391540341944d1f0df2a198e942681b5deb8e23aa65f0ce7c4738179243",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/icons/close.svg",
+      "hash": "b2af5809fc632c9c5a3178ec6ee3073c6c4eb7c31ded65e11e2ee22bbd59ddab",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/service-worker.js",
+      "hash": "0c040e23ddae2ebb2cbcc6fb95680c875b7af4753f38e3a982ae4d89394e5c81",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ChatOptionsMenu.css",
+      "hash": "b6784f4453585bd4e947cbce432d53c4b0f83753484535a06a621a7e35e052a0",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/ChatWindow.js",
+      "hash": "8ef00780e9ae4fa733fde5d2a592a6f62efb2ffe28837a5e58f6f4011cbd77eb",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/favicon.ico",
+      "hash": "3d10f7da6c603178340081668c4ac5b3ae9743ca9a262ab0fcd312fbb9f48bdd",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/PDF.svg",
+      "hash": "68692915da6ff72477a5c9fa27c09d7fadd99b5e3c4c25fd49704526a1dcc775",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/public/file-logos/PUB.svg",
+      "hash": "9b5a4c4a490bb62292f699cee32a5096a318a949767b14b8dc2a9eedb55f335d",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ChatOptionsMenu.js",
+      "hash": "a1ac90294d1de9990c14f79383ef63c65e7ae373b74146b1e5d493c0fe8b45f9",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/NotificationCenter.jsx",
+      "hash": "7a037b913d1e46e850a02f52d5d57606249eaca9db7d1db7d0aa4998c6c4a053",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/hooks/useFetchNotifications.js",
+      "hash": "b70859b9a59dea07c0fa188fde533c96969929f3b4f85baa217bafc3ada22c55",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/ResetPassword.js",
+      "hash": "04a8c7ef0c0272e26b134925b7aa70009f7586f36d1f616715409a0a806ba7d6",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/nginx.conf",
+      "hash": "1af6f62bef604766c25bc46e13486902eb153529a750958aff376729ff001c94",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/JPG.svg",
+      "hash": "09d1230f40025d70f1b4bf366357afa616a2cdd736e0f51053911bfa5aa44b15",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/SystemMessage.css",
+      "hash": "4267bf225e7fc7027215874de7d9c628a5197289c1092cb44f2bda0aea1cb278",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/Toast.css",
+      "hash": "48bb4f34170de715b7b6d14a958621ab1a6ef5bac669f0f52f52c9d78a0a7b55",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/routes/notification.routes.js",
+      "hash": "a258d035702ab5858ec6925395d7834e2455aeb704d17652ed2c4e0c8319204b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/AttachmentPreview.css",
+      "hash": "8d8935e4d26b3d3ed691e8ae1edeb91f5a9f699e71dfe0ef54bc57a1b802cfbf",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Appearance.js",
+      "hash": "6780f9df31892e42bc8dd0d6c40fa6246673ec7993b30a7847c6ec62d23f45f9",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/pages/Register.css",
+      "hash": "c8459d1db5e0d9863489eb1bc790a54004e8cd97bb9f85533eb9e68884917099",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/middleware/auth.middleware.js",
+      "hash": "8f01e44d34722224c650e3c8a0da4ac9949c331f99b82769752ba4b5566af5db",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/server.js",
+      "hash": "e27cc1cd4e9adc9d9018bda0bc08534b80b27dc4463404205376db51162ad806",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/socket/socketHandler.js",
+      "hash": "a7a01608a7f979a1af330f16a96d900d170f5d31fc851fa5af9f4dd7ad32fba3",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/public/file-logos/XML.svg",
+      "hash": "f7d998dc30a091fc9bda5b393647031ddfe8214187f847b592e047cc98e82ed3",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/components/ConfirmationBox.js",
+      "hash": "286a38923b809dd045b96b428c769ec1ce0277e83fae059edc546bfd817c2846",
+      "mod_time": "2026-09-14T04:08:23Z"
+    },
+    {
+      "path": "client/src/pages/Profile.css",
+      "hash": "aaf62039387f2f4a9d9b31eeda58eb8786e0076102cc99f3f8b0d134d9e28333",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/setup-mysql-config.js",
+      "hash": "251acb62574ac2d4836553c5a61d295c84f39efdbb2b930caee6b09877a72a15",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/config/database.js",
+      "hash": "7f582184208f1cda525f7f0c9b03d5b3703b25ac41b6d8ae49dc5d4ae7e905e6",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "server/src/controller/user.controller.js",
+      "hash": "5fda46feb32b6b98ef390a1fac299bed879e22261f958d92e37c9a238e366862",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/ToastContainer.js",
+      "hash": "ddffa7d84c5cba595a5c2df6e22046f408e80334b88f6b7df98a2db73bdfac99",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/components/TypingIndicator.css",
+      "hash": "09d08d42c21dd63c2f80b91a909a57dc214f4d2def28025c0f6f7ae52114e4fb",
+      "mod_time": "2026-09-14T04:08:24Z"
+    },
+    {
+      "path": "client/src/context/ThemeContext.js",
+      "hash": "dc0697af503e78c123450a070ac7b199d09a801f0ab9d3827b301a9651fcd65b",
+      "mod_time": "2026-09-14T04:08:24Z"
+    }
+  ],
+  "fact_count": 1067,
+  "insight_count": 78,
+  "enola_version": "0.4.21",
+  "snapshot_id": "sha256:fd5d0c2855f7576f39245639b04dd6af7c3bba5d4292e6798461f815d8713748",
+  "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
+  "extractor_version": "v270",
+  "files_seen": 194,
+  "files_parsed": 83,
+  "source_bytes": 665133,
+  "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
+  "heuristic_insights": 76,
+  "coverage": {
+    "services_total": 0,
+    "coverage_gaps": 0,
+    "unresolved_edges": 0,
+    "extractors_reporting": 1,
+    "extraction_unresolved": 11
+  },
+  "census": {
+    "files_walked": 194,
+    "parsed": 83,
+    "excluded_by_ignore": 0,
+    "excluded_by_kind": 107,
+    "excluded_kinds": {
+      ".code-workspace": 1,
+      ".conf": 1,
+      ".css": 30,
+      ".gh-pages-timestamp": 1,
+      ".gitignore": 2,
+      ".ico": 1,
+      ".ini": 1,
+      ".json": 2,
+      ".pdf": 3,
+      ".png": 4,
+      ".pptx": 1,
+      ".prisma": 1,
+      ".ps1": 1,
+      ".sh": 1,
+      ".sql": 8,
+      ".svg": 46,
+      ".toml": 1,
+      ".txt": 1,
+      ".yml": 1
+    },
+    "skipped_with_cause": 4,
+    "top_skip_causes": [
+      {
+        "cause": "claimed by manifests, no facts emitted",
+        "count": 2
+      },
+      {
+        "cause": "claimed by typescript, no facts emitted",
+        "count": 2
+      }
+    ]
+  },
+  "output_hashes": {
+    "facts.jsonl": "sha256:3304da88098c6eca0e61697d3316bcc0b63bc3a3a164ffcb67270242be8c41cf",
+    "insights.json": "sha256:6e28acfca07ccc69bc477315c02de762a10132e82e6b63e546521468ebecbfbe",
+    "llm_context.md": "sha256:aad135d7340736aa7c4805dc19b1f5aa1796d7fa7f4e1e7e1a580410cf9d4e30"
+  },
+  "unseen": {
+    "files_excluded_by_ignore": 0,
+    "dirs_excluded_by_ignore": 0,
+    "outside_graph": {
+      "imports": 136
+    },
+    "outside_graph_prefixes": {
+      "mysql2": 1,
+      "react-dom": 1
+    },
+    "dead_exemptions": 0,
+    "dynamic_feature_classes": 0
+  }
+}

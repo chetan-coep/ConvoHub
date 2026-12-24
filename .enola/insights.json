@@ -1,0 +1,1690 @@
+[
+  {
+    "title": "Cyclic dependency detected (2 modules)",
+    "source": "cycles",
+    "description": "The following modules form a dependency cycle: client/src -\u003e client/src/pages -\u003e client/src. This can cause initialization issues, make refactoring harder, and indicates tight coupling.",
+    "confidence": 1,
+    "evidence": [
+      {
+        "fact": "client/src",
+        "detail": "module \"client/src\" is part of the cycle",
+        "fact_id": "6a2f2706984f6fe39dac083531a5a9a8"
+      },
+      {
+        "fact": "client/src/pages",
+        "detail": "module \"client/src/pages\" is part of the cycle",
+        "fact_id": "bf62e87c191337d8d3bff0857c3a01b3"
+      }
+    ],
+    "suggested_actions": [
+      "Introduce an interface to break the cycle",
+      "Extract shared types to a separate package",
+      "Consider merging tightly coupled modules"
+    ]
+  },
+  {
+    "title": "Cyclic dependency detected (2 modules)",
+    "source": "cycles",
+    "description": "The following modules form a dependency cycle: server/src/controller -\u003e server/src/socket -\u003e server/src/controller. This can cause initialization issues, make refactoring harder, and indicates tight coupling.",
+    "confidence": 1,
+    "evidence": [
+      {
+        "fact": "server/src/controller",
+        "detail": "module \"server/src/controller\" is part of the cycle",
+        "fact_id": "e3cbda37834329ffd0c52671f1330991"
+      },
+      {
+        "fact": "server/src/socket",
+        "detail": "module \"server/src/socket\" is part of the cycle",
+        "fact_id": "211aa28f96a2671e69427a6709ceff62"
+      }
+    ],
+    "suggested_actions": [
+      "Introduce an interface to break the cycle",
+      "Extract shared types to a separate package",
+      "Consider merging tightly coupled modules"
+    ]
+  },
+  {
+    "title": "client/src/components calls 5 outbound endpoint(s)",
+    "source": "domain",
+    "description": "client/src/components issues HTTP calls to 5 distinct endpoint(s) that no route in this repository serves, so they go to a third party or a sibling service. It names api. This is the dependency that breaks when the other side changes, and it is not visible from this repository's own routes.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "fact": "/api/chats/{}/members/{}",
+        "detail": "DELETE called from here",
+        "line": 236,
+        "fact_id": "ae405edb0358bdc11f77069b08160bf4"
+      },
+      {
+        "file": "client/src/components/CreateGroupModal.js",
+        "fact": "/api/chats/user/{}/preview",
+        "detail": "GET called from here",
+        "line": 24,
+        "fact_id": "a8cf2779ba1ebb91b73932f3817ac7b4"
+      },
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "fact": "/api/chats/{}/info",
+        "detail": "GET called from here",
+        "line": 107,
+        "fact_id": "61004c2bf2e4553e4036075dc7a60603"
+      },
+      {
+        "file": "client/src/components/CreateGroupModal.js",
+        "fact": "/api/chats/",
+        "detail": "POST called from here",
+        "line": 147,
+        "fact_id": "a039346377f4e1947505c017b6861300"
+      },
+      {
+        "file": "client/src/components/UpdateGroupInfoModal.js",
+        "fact": "/api/chats/{}",
+        "detail": "PUT called from here",
+        "line": 81,
+        "fact_id": "ca901a0ace8300dbe73965f4be1d708d"
+      }
+    ]
+  },
+  {
+    "title": "client/src/pages calls 6 outbound endpoint(s)",
+    "source": "domain",
+    "description": "client/src/pages issues HTTP calls to 6 distinct endpoint(s) that no route in this repository serves, so they go to a third party or a sibling service. It names api. This is the dependency that breaks when the other side changes, and it is not visible from this repository's own routes.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "fact": "/api/chats/{}/members/{}",
+        "detail": "DELETE called from here",
+        "line": 1287,
+        "fact_id": "88b25db256e3946df3220fb666ac215d"
+      },
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "fact": "/api/chats/{}",
+        "detail": "GET called from here",
+        "line": 822,
+        "fact_id": "1af27ef0dff245cf4b4cb67cf024ef0d"
+      },
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "fact": "/api/chats/",
+        "detail": "POST called from here",
+        "line": 945,
+        "fact_id": "ecddb47855924a6f766b4db15b383a4b"
+      },
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "fact": "/api/chats/{}/exit",
+        "detail": "POST called from here",
+        "line": 742,
+        "fact_id": "ff17a740a1528c5e832ff8ea18bab4ca"
+      },
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "fact": "/api/chats/{}/members",
+        "detail": "POST called from here",
+        "line": 1196,
+        "fact_id": "a53fe4a6a39682ddfc07afacd91c92c0"
+      },
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "fact": "/api/users/block/{}",
+        "detail": "POST called from here",
+        "line": 1086,
+        "fact_id": "8fb76e7cb9cd631dcb689d5f689d01c3"
+      }
+    ]
+  },
+  {
+    "title": "High fan-in symbol: client/src/pages.navigate (9 dependents)",
+    "source": "god-class",
+    "description": "\"client/src/pages.navigate\" is depended upon by 9 other symbols — well above the repo average. High fan-in concentrates change risk: edits here ripple across many call sites, and it often indicates a missing or overly broad abstraction.",
+    "confidence": 0.95,
+    "evidence": [
+      {
+        "file": "client/src/pages/Appearance.js",
+        "symbol": "client/src/pages.navigate",
+        "detail": "9 symbols depend on this",
+        "line": 17,
+        "fact_id": "1c1505157aabefa4c0b28d9b1f70962b"
+      },
+      {
+        "symbol": "client/src/pages.ForgotPassword",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "87f9fefbbd8b3ab85a9fd8ebb774b22a"
+      },
+      {
+        "symbol": "client/src/pages.Register",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "87518fb42517a9331b165affbd0d531a"
+      },
+      {
+        "symbol": "client/src/pages.ResetPassword",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "d4b8176c98eb82c30a62ec0f0a220d20"
+      },
+      {
+        "symbol": "client/src/pages.handleCancel",
+        "detail": "depends on client/src/pages.navigate"
+      },
+      {
+        "symbol": "client/src/pages.handleChatClick",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "5e13256f2e802372c64d7022997fab4e"
+      },
+      {
+        "symbol": "client/src/pages.handleItemClick",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "32bba3d92b60fe2c3b095d614c3e7d20"
+      },
+      {
+        "symbol": "client/src/pages.handleMemberClick",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "eeede5ca3a0795c6089489256e391417"
+      },
+      {
+        "symbol": "client/src/pages.handleResend",
+        "detail": "depends on client/src/pages.navigate",
+        "fact_id": "479d7c38930f85880626317a44cd0b30"
+      }
+    ],
+    "suggested_actions": [
+      "Split the symbol along distinct responsibilities its callers use",
+      "Introduce narrower interfaces so callers depend only on what they need",
+      "Stabilize its public contract to limit churn for dependents"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: client/src/hooks.useToast (fan-in 3, fan-out 5)",
+    "source": "hotspots",
+    "description": "\"client/src/hooks.useToast\" is a pinch point: 3 symbols call into it and it calls out to 5 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "client/src/hooks/useToast.js",
+        "symbol": "client/src/hooks.useToast",
+        "detail": "fan-in 3 × fan-out 5 = score 15",
+        "line": 5,
+        "fact_id": "20de020e932e47e5e1c9bd2de2d90e2e"
+      },
+      {
+        "symbol": "client/src/pages.ForgotPassword",
+        "detail": "calls into client/src/hooks.useToast",
+        "fact_id": "87f9fefbbd8b3ab85a9fd8ebb774b22a"
+      },
+      {
+        "symbol": "client/src/pages.Register",
+        "detail": "calls into client/src/hooks.useToast",
+        "fact_id": "87518fb42517a9331b165affbd0d531a"
+      },
+      {
+        "symbol": "client/src/pages.ResetPassword",
+        "detail": "calls into client/src/hooks.useToast",
+        "fact_id": "d4b8176c98eb82c30a62ec0f0a220d20"
+      },
+      {
+        "symbol": "client/src/hooks",
+        "detail": "called by client/src/hooks.useToast",
+        "fact_id": "e510d64f7865733c081409665ed78bec"
+      },
+      {
+        "symbol": "client/src/hooks.setToasts",
+        "detail": "called by client/src/hooks.useToast"
+      },
+      {
+        "symbol": "client/src/hooks.showToast",
+        "detail": "called by client/src/hooks.useToast"
+      },
+      {
+        "symbol": "client/src/hooks.useCallback",
+        "detail": "called by client/src/hooks.useToast"
+      },
+      {
+        "symbol": "client/src/hooks.useState",
+        "detail": "called by client/src/hooks.useToast"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Call-graph hotspot: client/src/utils.apiClient (fan-in 4, fan-out 3)",
+    "source": "hotspots",
+    "description": "\"client/src/utils.apiClient\" is a pinch point: 4 symbols call into it and it calls out to 3 others, so a large share of call chains pass through it (degree-centrality proxy for betweenness). Such chokepoints are high-risk to change and high-value to test.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "client/src/utils/apiClient.js",
+        "symbol": "client/src/utils.apiClient",
+        "detail": "fan-in 4 × fan-out 3 = score 12",
+        "line": 62,
+        "fact_id": "b8c13dccc72ef5af36e55b737552a5b3"
+      },
+      {
+        "symbol": "client/src/utils.apiDelete",
+        "detail": "calls into client/src/utils.apiClient",
+        "fact_id": "07cda85fe661eeb4dba6a546fa50248b"
+      },
+      {
+        "symbol": "client/src/utils.apiGet",
+        "detail": "calls into client/src/utils.apiClient",
+        "fact_id": "997da4472335f338288741c8a00e261a"
+      },
+      {
+        "symbol": "client/src/utils.apiPost",
+        "detail": "calls into client/src/utils.apiClient",
+        "fact_id": "c3aa5a8734a5b1efe0b661405c3ee913"
+      },
+      {
+        "symbol": "client/src/utils.apiPut",
+        "detail": "calls into client/src/utils.apiClient",
+        "fact_id": "082197235a9960400710264518d31c91"
+      },
+      {
+        "symbol": "client/src/utils",
+        "detail": "called by client/src/utils.apiClient",
+        "fact_id": "9dd666bac945ccb3cea525aa5bac9eac"
+      },
+      {
+        "symbol": "client/src/utils.fetch",
+        "detail": "called by client/src/utils.apiClient"
+      },
+      {
+        "symbol": "client/src/utils.refreshAccessToken",
+        "detail": "called by client/src/utils.apiClient",
+        "fact_id": "707aba9f36cb5219a55be1863410b0a9"
+      }
+    ],
+    "suggested_actions": [
+      "Add focused tests around this chokepoint before refactoring",
+      "Consider decomposing it so call paths don't all funnel through one symbol",
+      "Verify it isn't doing orchestration that belongs in callers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: client/src (depth 6)",
+    "source": "dependency-depth",
+    "description": "Module \"client/src\" has a longest dependency chain of 6 modules: client/src -\u003e client/src/pages -\u003e client/src/components -\u003e client/src/hooks -\u003e client/src/utils -\u003e client/src/config. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "client/src",
+        "fact_id": "6a2f2706984f6fe39dac083531a5a9a8"
+      },
+      {
+        "fact": "client/src/pages",
+        "fact_id": "bf62e87c191337d8d3bff0857c3a01b3"
+      },
+      {
+        "fact": "client/src/components",
+        "fact_id": "37ff5cb21ce56c7dc41b5e1e298158c0"
+      },
+      {
+        "fact": "client/src/hooks",
+        "fact_id": "e510d64f7865733c081409665ed78bec"
+      },
+      {
+        "fact": "client/src/utils",
+        "fact_id": "9dd666bac945ccb3cea525aa5bac9eac"
+      },
+      {
+        "fact": "client/src/config",
+        "fact_id": "36f67f0c727a97b5307065d102468e69"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "Deep dependency chain: server/src (depth 5)",
+    "source": "dependency-depth",
+    "description": "Module \"server/src\" has a longest dependency chain of 5 modules: server/src -\u003e server/src/routes -\u003e server/src/controller -\u003e server/src/socket -\u003e server/src/config. Deep chains slow comprehension and widen rebuild/retest impact when a module near the bottom changes.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "fact": "server/src",
+        "fact_id": "849004f7276973874cc0adb2bdd8da16"
+      },
+      {
+        "fact": "server/src/routes",
+        "fact_id": "03ba9b1a1ea70cb0ef666d8175b9f168"
+      },
+      {
+        "fact": "server/src/controller",
+        "fact_id": "e3cbda37834329ffd0c52671f1330991"
+      },
+      {
+        "fact": "server/src/socket",
+        "fact_id": "211aa28f96a2671e69427a6709ceff62"
+      },
+      {
+        "fact": "server/src/config",
+        "fact_id": "620d93910fd456d997b14098b5614a1e"
+      }
+    ],
+    "suggested_actions": [
+      "Flatten the chain by depending on shared abstractions instead of deep transitive modules",
+      "Check whether intermediate modules are pass-through layers that can be removed",
+      "Introduce interfaces to decouple the deepest modules from their consumers"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: server/src/socket.initializeSocket (100)",
+    "source": "complexity-outliers",
+    "description": "\"server/src/socket.initializeSocket\" has a cyclomatic complexity of 100 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "server/src/socket/socketHandler.js",
+        "symbol": "server/src/socket.initializeSocket",
+        "detail": "cyclomatic complexity 100 at line 246",
+        "line": 246,
+        "fact_id": "03b9fc4efa5a695ad4076f07219d54bb"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: client/src/pages.handleSubmit (45)",
+    "source": "complexity-outliers",
+    "description": "\"client/src/pages.handleSubmit\" has a cyclomatic complexity of 45 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "client/src/pages/OTPVerification.js",
+        "symbol": "client/src/pages.handleSubmit",
+        "detail": "cyclomatic complexity 45 at line 191",
+        "line": 191,
+        "fact_id": "aa538461f85507d1e0e106ed40288da0"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: client/src/hooks.useFetchNotifications (34)",
+    "source": "complexity-outliers",
+    "description": "\"client/src/hooks.useFetchNotifications\" has a cyclomatic complexity of 34 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "client/src/hooks/useFetchNotifications.js",
+        "symbol": "client/src/hooks.useFetchNotifications",
+        "detail": "cyclomatic complexity 34 at line 4",
+        "line": 4,
+        "fact_id": "4d16285f30cd44422a1983a2430d8fa4"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: server/src/controller.createChat (32)",
+    "source": "complexity-outliers",
+    "description": "\"server/src/controller.createChat\" has a cyclomatic complexity of 32 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "server/src/controller/chat.controller.js",
+        "symbol": "server/src/controller.createChat",
+        "detail": "cyclomatic complexity 32 at line 71",
+        "line": 71,
+        "fact_id": "3b335f315ce366b3c1c8077472803825"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: client/src/components.fetchChatDetails (25)",
+    "source": "complexity-outliers",
+    "description": "\"client/src/components.fetchChatDetails\" has a cyclomatic complexity of 25 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "symbol": "client/src/components.fetchChatDetails",
+        "detail": "cyclomatic complexity 25 at line 100",
+        "line": 100,
+        "fact_id": "2264981dd2d88b7941d37c8d21444538"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: client/src/pages.Register (25)",
+    "source": "complexity-outliers",
+    "description": "\"client/src/pages.Register\" has a cyclomatic complexity of 25 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "client/src/pages/Register.js",
+        "symbol": "client/src/pages.Register",
+        "detail": "cyclomatic complexity 25 at line 8",
+        "line": 8,
+        "fact_id": "87518fb42517a9331b165affbd0d531a"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: server/src/controller.getActiveChats (22)",
+    "source": "complexity-outliers",
+    "description": "\"server/src/controller.getActiveChats\" has a cyclomatic complexity of 22 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "server/src/controller/chatVisibility.controller.js",
+        "symbol": "server/src/controller.getActiveChats",
+        "detail": "cyclomatic complexity 22 at line 301",
+        "line": 301,
+        "fact_id": "f01eb2f22b9d1b46c6770c0d92372d52"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "High cyclomatic complexity: server/src/controller.getUserChatsPreview (21)",
+    "source": "complexity-outliers",
+    "description": "\"server/src/controller.getUserChatsPreview\" has a cyclomatic complexity of 21 — well above the repo average. Highly branched functions are hard to test fully and are frequent defect sites.",
+    "confidence": 0.7,
+    "evidence": [
+      {
+        "file": "server/src/controller/chat.controller.js",
+        "symbol": "server/src/controller.getUserChatsPreview",
+        "detail": "cyclomatic complexity 21 at line 402",
+        "line": 402,
+        "fact_id": "ae7431e142024115210da21dcb5db88f"
+      }
+    ],
+    "suggested_actions": [
+      "Extract guard clauses and nested branches into helper functions",
+      "Replace deep conditionals with table/strategy dispatch where possible",
+      "Add tests covering the distinct branches before refactoring"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.formatTime",
+    "source": "dead-code",
+    "description": "function \"client/src/components.formatTime\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/SystemMessage.js",
+        "symbol": "client/src/components.formatTime",
+        "detail": "function · isolated · client/src/components/SystemMessage.js:17",
+        "line": 17,
+        "fact_id": "b4a2d681ad20114cc4f52c58298686ab"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleDownload",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleDownload\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/AttachmentPreview.js",
+        "symbol": "client/src/components.handleDownload",
+        "detail": "function · isolated · client/src/components/AttachmentPreview.js:100",
+        "line": 100,
+        "fact_id": "149665c2c35d2014178642d7f3d5b5b2"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.formatTime",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.formatTime\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/OTPVerification.js",
+        "symbol": "client/src/pages.formatTime",
+        "detail": "function · isolated · client/src/pages/OTPVerification.js:459",
+        "line": 459,
+        "fact_id": "fac04b986a08b6ff1173b7392ccb66f9"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleAvatarClick",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleAvatarClick\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Profile.js",
+        "symbol": "client/src/pages.handleAvatarClick",
+        "detail": "function · isolated · client/src/pages/Profile.js:156",
+        "line": 156,
+        "fact_id": "c07b0c780c2414165bce674fa6f3dac5"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleKeyDown",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleKeyDown\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/OTPVerification.js",
+        "symbol": "client/src/pages.handleKeyDown",
+        "detail": "function · isolated · client/src/pages/OTPVerification.js:168",
+        "line": 168,
+        "fact_id": "179979e2149b5e9414365a4992cc25ea"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.isCurrentResult",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.isCurrentResult\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.isCurrentResult",
+        "detail": "function · isolated · client/src/pages/ChatWindow.js:194",
+        "line": 194,
+        "fact_id": "78ae37401fe0d2dbf74b136353590e5a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/config.getFileTypeCategory",
+    "source": "dead-code",
+    "description": "function \"server/src/config.getFileTypeCategory\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/config/upload.js",
+        "symbol": "server/src/config.getFileTypeCategory",
+        "detail": "function · isolated · server/src/config/upload.js:95",
+        "line": 95,
+        "fact_id": "3eade63829be8c53b4c40b0a73f044eb"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/services.generateOTP",
+    "source": "dead-code",
+    "description": "function \"server/src/services.generateOTP\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/services/otp.service.js",
+        "symbol": "server/src/services.generateOTP",
+        "detail": "function · isolated · server/src/services/otp.service.js:23",
+        "line": 23,
+        "fact_id": "3747243faf045bc5f707b1a4638d5131"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/services.getVapidPublicKey",
+    "source": "dead-code",
+    "description": "function \"server/src/services.getVapidPublicKey\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/services/notification.service.js",
+        "symbol": "server/src/services.getVapidPublicKey",
+        "detail": "function · isolated · server/src/services/notification.service.js:260",
+        "line": 260,
+        "fact_id": "c4c44e689cd8393ce65f9894dcda4a8f"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/services.removePushSubscription",
+    "source": "dead-code",
+    "description": "function \"server/src/services.removePushSubscription\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/services/notification.service.js",
+        "symbol": "server/src/services.removePushSubscription",
+        "detail": "function · isolated · server/src/services/notification.service.js:238",
+        "line": 238,
+        "fact_id": "f445dbc2e2a711174393f01433e262a3"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/services.saveNotification",
+    "source": "dead-code",
+    "description": "function \"server/src/services.saveNotification\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/services/notification.service.js",
+        "symbol": "server/src/services.saveNotification",
+        "detail": "function · isolated · server/src/services/notification.service.js:269",
+        "line": 269,
+        "fact_id": "2a994554a8d4e406f2a0e78b124fbed0"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/services.savePushSubscription",
+    "source": "dead-code",
+    "description": "function \"server/src/services.savePushSubscription\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/services/notification.service.js",
+        "symbol": "server/src/services.savePushSubscription",
+        "detail": "function · isolated · server/src/services/notification.service.js:205",
+        "line": 205,
+        "fact_id": "decfc9cbcde61183069bbc13d73e10fa"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/socket.getOnlineUsers",
+    "source": "dead-code",
+    "description": "function \"server/src/socket.getOnlineUsers\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/socket/socketHandler.js",
+        "symbol": "server/src/socket.getOnlineUsers",
+        "detail": "function · isolated · server/src/socket/socketHandler.js:1426",
+        "line": 1426,
+        "fact_id": "94285a50b5cba6bbae97be25b39f89ff"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function server/src/socket.sendNotificationToChat",
+    "source": "dead-code",
+    "description": "function \"server/src/socket.sendNotificationToChat\" is isolated — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/socket/socketHandler.js",
+        "symbol": "server/src/socket.sendNotificationToChat",
+        "detail": "function · isolated · server/src/socket/socketHandler.js:1452",
+        "line": 1452,
+        "fact_id": "634ac6c35fac1e57dfb5346ec049ee23"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleAddMember",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleAddMember\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/CreateGroupModal.js",
+        "symbol": "client/src/components.handleAddMember",
+        "detail": "function · unreferenced · client/src/components/CreateGroupModal.js:100",
+        "line": 100,
+        "fact_id": "81a0660e35b03c10040f9d88307466a6"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleCreateGroup",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleCreateGroup\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/CreateGroupModal.js",
+        "symbol": "client/src/components.handleCreateGroup",
+        "detail": "function · unreferenced · client/src/components/CreateGroupModal.js:111",
+        "line": 111,
+        "fact_id": "979a9d5007b1662ebc55a73232b60ac2"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleImageSelect",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleImageSelect\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/CreateGroupModal.js",
+        "symbol": "client/src/components.handleImageSelect",
+        "detail": "function · unreferenced · client/src/components/CreateGroupModal.js:86",
+        "line": 86,
+        "fact_id": "d6ebc633284a02794ac29443a1dc6c78"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleItemClick",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleItemClick\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/ContextMenu.js",
+        "symbol": "client/src/components.handleItemClick",
+        "detail": "function · unreferenced · client/src/components/ContextMenu.js:45",
+        "line": 45,
+        "fact_id": "4cdb3a3bc6fc9e14da791e784643cb06"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleMemberContextMenu",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleMemberContextMenu\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "symbol": "client/src/components.handleMemberContextMenu",
+        "detail": "function · unreferenced · client/src/components/ChatInfoModal.js:514",
+        "line": 514,
+        "fact_id": "00fcfe25146bce611fb5aba9141746fa"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleOpen",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleOpen\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/AttachmentPreview.js",
+        "symbol": "client/src/components.handleOpen",
+        "detail": "function · unreferenced · client/src/components/AttachmentPreview.js:110",
+        "line": 110,
+        "fact_id": "92821de1a52afe0a5a0166978f61c01f"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleRemoveImage",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleRemoveImage\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/UpdateGroupInfoModal.js",
+        "symbol": "client/src/components.handleRemoveImage",
+        "detail": "function · unreferenced · client/src/components/UpdateGroupInfoModal.js:48",
+        "line": 48,
+        "fact_id": "ee3b254e641d990d87d1f22b6bc0007d"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleRemoveMember",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleRemoveMember\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "symbol": "client/src/components.handleRemoveMember",
+        "detail": "function · unreferenced · client/src/components/ChatInfoModal.js:228",
+        "line": 228,
+        "fact_id": "7698c0d2fc8d076d850c54c40530770e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleRemoveMemberClick",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleRemoveMemberClick\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "symbol": "client/src/components.handleRemoveMemberClick",
+        "detail": "function · unreferenced · client/src/components/ChatInfoModal.js:222",
+        "line": 222,
+        "fact_id": "e2ea458b52c58c164003c0bc7e024f6a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.handleUpdateGroup",
+    "source": "dead-code",
+    "description": "function \"client/src/components.handleUpdateGroup\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/UpdateGroupInfoModal.js",
+        "symbol": "client/src/components.handleUpdateGroup",
+        "detail": "function · unreferenced · client/src/components/UpdateGroupInfoModal.js:53",
+        "line": 53,
+        "fact_id": "fc4304d648fb4a3b5903689a9472b51b"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/components.openAttachment",
+    "source": "dead-code",
+    "description": "function \"client/src/components.openAttachment\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/components/AttachmentPreview2.js",
+        "symbol": "client/src/components.openAttachment",
+        "detail": "function · unreferenced · client/src/components/AttachmentPreview2.js:147",
+        "line": 147,
+        "fact_id": "3819e37449c6ec5a8eff2000294f5875"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleAccentSelect",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleAccentSelect\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Appearance.js",
+        "symbol": "client/src/pages.handleAccentSelect",
+        "detail": "function · unreferenced · client/src/pages/Appearance.js:43",
+        "line": 43,
+        "fact_id": "3ce5f174ec4ad7636327a20b1ef658d9"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleCancel",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleCancel\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/OTPVerification.js",
+        "symbol": "client/src/pages.handleCancel",
+        "detail": "function · unreferenced · client/src/pages/OTPVerification.js:443",
+        "line": 443,
+        "fact_id": "4bcd7d5b55f5ae7ffe7c3b9a6df99a23"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleChange",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleChange\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Login.js",
+        "symbol": "client/src/pages.handleChange",
+        "detail": "function · unreferenced · client/src/pages/Login.js:19",
+        "line": 19,
+        "fact_id": "67c8b2ab103ac28126f88239cfb1e1f2"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleChatClick",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleChatClick\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleChatClick",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:506",
+        "line": 506,
+        "fact_id": "5e13256f2e802372c64d7022997fab4e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleChatContextMenu",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleChatContextMenu\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleChatContextMenu",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:577",
+        "line": 577,
+        "fact_id": "251ddf4c7e3e12321b9fb7e9471b5b3b"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleChatsSelection",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleChatsSelection\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleChatsSelection",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:584",
+        "line": 584,
+        "fact_id": "e53786386f4d457bac70defdd21d832c"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleCloseSearch",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleCloseSearch\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleCloseSearch",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:187",
+        "line": 187,
+        "fact_id": "7f266e0c6fddc84ae6393001499d2ffb"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleCopyMessage",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleCopyMessage\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleCopyMessage",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:893",
+        "line": 893,
+        "fact_id": "3395d78f012025f1105b510625e21527"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleCreateNewGroup",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleCreateNewGroup\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleCreateNewGroup",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:571",
+        "line": 571,
+        "fact_id": "f42eb6726a5522baf5d864d3a1d2b927"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleDeleteChat",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleDeleteChat\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleDeleteChat",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:693",
+        "line": 693,
+        "fact_id": "7003cc636540de7ceaec6d6a7ce44fb7"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleDeleteMessage",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleDeleteMessage\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleDeleteMessage",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:900",
+        "line": 900,
+        "fact_id": "2021c7249d80107e566c89def7fbddd0"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleDeleteMessageForAll",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleDeleteMessageForAll\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleDeleteMessageForAll",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:930",
+        "line": 930,
+        "fact_id": "3524574bb99d2cf32e8c5d48a12e548a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleEdit",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleEdit\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Profile.js",
+        "symbol": "client/src/pages.handleEdit",
+        "detail": "function · unreferenced · client/src/pages/Profile.js:90",
+        "line": 90,
+        "fact_id": "0e63a13178670904be82fca70163c529"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleExitGroupChat",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleExitGroupChat\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleExitGroupChat",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:731",
+        "line": 731,
+        "fact_id": "5ace517d0d644680764e004c8fe53f6a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleFileChange",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleFileChange\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Profile.js",
+        "symbol": "client/src/pages.handleFileChange",
+        "detail": "function · unreferenced · client/src/pages/Profile.js:162",
+        "line": 162,
+        "fact_id": "02e363692f72047f0bdac14c1908f04e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleForwardMessage",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleForwardMessage\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleForwardMessage",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:886",
+        "line": 886,
+        "fact_id": "a18ba27d8017f670fe5c714557717fc2"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleItemClick",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleItemClick\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Settings.js",
+        "symbol": "client/src/pages.handleItemClick",
+        "detail": "function · unreferenced · client/src/pages/Settings.js:156",
+        "line": 156,
+        "fact_id": "32bba3d92b60fe2c3b095d614c3e7d20"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleLogout",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleLogout\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/Settings.js",
+        "symbol": "client/src/pages.handleLogout",
+        "detail": "function · unreferenced · client/src/pages/Settings.js:120",
+        "line": 120,
+        "fact_id": "5d560574d22fd75a0689b47622a9358a"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleMarkAsRead",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleMarkAsRead\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleMarkAsRead",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:607",
+        "line": 607,
+        "fact_id": "699950882883c1633526d9092c380054"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleMemberClick",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleMemberClick\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleMemberClick",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:264",
+        "line": 264,
+        "fact_id": "eeede5ca3a0795c6089489256e391417"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleNewChat",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleNewChat\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleNewChat",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:560",
+        "line": 560,
+        "fact_id": "ecf261e5fdcb54b673141f2b4480715f"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleNewChatWithUser",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleNewChatWithUser\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handleNewChatWithUser",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:564",
+        "line": 564,
+        "fact_id": "95002b8affaef36b8a47b7503a1659a3"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handleNextResult",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handleNextResult\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatWindow.js",
+        "symbol": "client/src/pages.handleNextResult",
+        "detail": "function · unreferenced · client/src/pages/ChatWindow.js:171",
+        "line": 171,
+        "fact_id": "a3b86e5dcae8685d63a0bfa90813d21e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handlePaste",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handlePaste\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/OTPVerification.js",
+        "symbol": "client/src/pages.handlePaste",
+        "detail": "function · unreferenced · client/src/pages/OTPVerification.js:174",
+        "line": 174,
+        "fact_id": "d6c675fc59ff0fd231172549c983cdb8"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Dead code candidate: function client/src/pages.handlePinChat",
+    "source": "dead-code",
+    "description": "function \"client/src/pages.handlePinChat\" is unreferenced — nothing in the snapshot graph references it (medium confidence). References are matched by short name and biased conservative, so verify against dynamic/reflective dispatch and consumers outside the snapshot before removing.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "client/src/pages/ChatHome.js",
+        "symbol": "client/src/pages.handlePinChat",
+        "detail": "function · unreferenced · client/src/pages/ChatHome.js:649",
+        "line": 649,
+        "fact_id": "f3189b3e23fc23002b70062ffafc2180"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm no dynamic/reflective or out-of-snapshot callers, then remove the symbol"
+    ]
+  },
+  {
+    "title": "Additional dead-code candidates: 183 more (see find_orphans)",
+    "source": "dead-code",
+    "description": "135 further high/medium-confidence orphan(s) were omitted from individual insights and 48 low-confidence orphan(s) (methods/types/consts/vars — usage not edge-tracked) were not surfaced individually. Use the find_orphans tool (output_mode=full) for the complete list.",
+    "confidence": 0.4,
+    "evidence": null,
+    "suggested_actions": [
+      "Run find_orphans with confidence=high and visibility=unexported for the safest cleanup set"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): client/src/components.fetchChatDetails",
+    "source": "performance",
+    "description": "Calls client/src/components.fetchMemberProfilePic inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "client/src/components/ChatInfoModal.js",
+        "symbol": "client/src/components.fetchChatDetails",
+        "detail": "Calls client/src/components.fetchMemberProfilePic inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 100,
+        "fact_id": "2264981dd2d88b7941d37c8d21444538"
+      },
+      {
+        "symbol": "client/src/components.fetchChatDetails",
+        "detail": "call_in_loop=client/src/components.fetchMemberProfilePic",
+        "fact_id": "2264981dd2d88b7941d37c8d21444538"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): client/src/hooks.useFetchNotifications",
+    "source": "performance",
+    "description": "Calls client/src/hooks.fetch inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "client/src/hooks/useFetchNotifications.js",
+        "symbol": "client/src/hooks.useFetchNotifications",
+        "detail": "Calls client/src/hooks.fetch inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 4,
+        "fact_id": "4d16285f30cd44422a1983a2430d8fa4"
+      },
+      {
+        "symbol": "client/src/hooks.useFetchNotifications",
+        "detail": "call_in_loop=client/src/hooks.fetch",
+        "fact_id": "4d16285f30cd44422a1983a2430d8fa4"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): server/src/services.sendPushNotificationToMultipleUsers",
+    "source": "performance",
+    "description": "Calls server/src/services.sendPushNotificationToUser inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.9,
+    "evidence": [
+      {
+        "file": "server/src/services/notification.service.js",
+        "symbol": "server/src/services.sendPushNotificationToMultipleUsers",
+        "detail": "Calls server/src/services.sendPushNotificationToUser inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 63,
+        "fact_id": "3a27a5d25a6f3238bf1d4363603282b5"
+      },
+      {
+        "symbol": "server/src/services.sendPushNotificationToMultipleUsers",
+        "detail": "call_in_loop=server/src/services.sendPushNotificationToUser",
+        "fact_id": "3a27a5d25a6f3238bf1d4363603282b5"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): server/src/controller.getChatMessageStats",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "server/src/controller/message.controller.backup.js",
+        "symbol": "server/src/controller.getChatMessageStats",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 845,
+        "fact_id": "3ea82b9e618d509d27f916f21bdf72b5"
+      },
+      {
+        "symbol": "server/src/controller.getChatMessageStats",
+        "detail": "loop_depth=2, loop_count=3, cyclomatic=5",
+        "fact_id": "3ea82b9e618d509d27f916f21bdf72b5"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (nested-loop, O(n²)): server/src/controller.searchChats",
+    "source": "performance",
+    "description": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.8,
+    "evidence": [
+      {
+        "file": "server/src/controller/chat.controller.js",
+        "symbol": "server/src/controller.searchChats",
+        "detail": "Loops nest 2 deep, so the body runs about O(n²) in the loop bounds.",
+        "line": 2,
+        "fact_id": "705e679f311823541aafb8391f73bda9"
+      },
+      {
+        "symbol": "server/src/controller.searchChats",
+        "detail": "loop_depth=2, loop_count=5, cyclomatic=15",
+        "fact_id": "705e679f311823541aafb8391f73bda9"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): server/src/controller.batchArchiveChats",
+    "source": "performance",
+    "description": "Calls prisma.chatVisibility.upsert inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/controller/chatVisibility.controller.js",
+        "symbol": "server/src/controller.batchArchiveChats",
+        "detail": "Calls prisma.chatVisibility.upsert inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 928,
+        "fact_id": "e949ff598878e6c8b921acd1ca49f85c"
+      },
+      {
+        "symbol": "server/src/controller.batchArchiveChats",
+        "detail": "call_in_loop=prisma.chatVisibility.upsert",
+        "fact_id": "e949ff598878e6c8b921acd1ca49f85c"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): server/src/controller.batchDeleteChats",
+    "source": "performance",
+    "description": "Calls prisma.chatVisibility.upsert inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/controller/chatVisibility.controller.js",
+        "symbol": "server/src/controller.batchDeleteChats",
+        "detail": "Calls prisma.chatVisibility.upsert inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 634,
+        "fact_id": "a333e9180fe67063d422ae45b1cfd8f5"
+      },
+      {
+        "symbol": "server/src/controller.batchDeleteChats",
+        "detail": "call_in_loop=prisma.chatVisibility.upsert",
+        "fact_id": "a333e9180fe67063d422ae45b1cfd8f5"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): server/src/controller.batchPinChats",
+    "source": "performance",
+    "description": "Calls prisma.chatVisibility.upsert inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/controller/chatVisibility.controller.js",
+        "symbol": "server/src/controller.batchPinChats",
+        "detail": "Calls prisma.chatVisibility.upsert inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 726,
+        "fact_id": "756d93aa6a7986d30c28190f480cc676"
+      },
+      {
+        "symbol": "server/src/controller.batchPinChats",
+        "detail": "call_in_loop=prisma.chatVisibility.upsert",
+        "fact_id": "756d93aa6a7986d30c28190f480cc676"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): server/src/controller.batchUnarchiveChats",
+    "source": "performance",
+    "description": "Calls prisma.chatVisibility.update inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/controller/chatVisibility.controller.js",
+        "symbol": "server/src/controller.batchUnarchiveChats",
+        "detail": "Calls prisma.chatVisibility.update inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 1020,
+        "fact_id": "678b8edc2c41abfeb54c0cf9a198e35e"
+      },
+      {
+        "symbol": "server/src/controller.batchUnarchiveChats",
+        "detail": "call_in_loop=prisma.chatVisibility.update",
+        "fact_id": "678b8edc2c41abfeb54c0cf9a198e35e"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  },
+  {
+    "title": "Performance risk (call-in-loop, O(n)): server/src/controller.batchUnpinChats",
+    "source": "performance",
+    "description": "Calls prisma.chatVisibility.update inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop. Big-O is a deterministic estimate of structural worst case from parser facts, not a proof — treat as a lead to verify.",
+    "confidence": 0.6,
+    "evidence": [
+      {
+        "file": "server/src/controller/chatVisibility.controller.js",
+        "symbol": "server/src/controller.batchUnpinChats",
+        "detail": "Calls prisma.chatVisibility.update inside a loop — a likely N+1 / per-iteration I/O pattern; batch or hoist out of the loop.",
+        "line": 868,
+        "fact_id": "462b5b75d62999bbdcb4e69755a5dc81"
+      },
+      {
+        "symbol": "server/src/controller.batchUnpinChats",
+        "detail": "call_in_loop=prisma.chatVisibility.update",
+        "fact_id": "462b5b75d62999bbdcb4e69755a5dc81"
+      }
+    ],
+    "suggested_actions": [
+      "Confirm the hot path with a profiler or benchmark before optimizing",
+      "Batch or hoist per-iteration I/O out of loops; add memoization or an iterative rewrite for recursion"
+    ]
+  }
+]

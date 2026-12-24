@@ -1,0 +1,219 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id        Int      @id @default(autoincrement())
+  username       String   @unique
+  full_name      String?
+  email          String?  @unique
+  phone          String?  @unique
+  profile_pic    String?
+  status_message String?
+  verified       Boolean  @default(false)
+  is_online      Boolean  @default(false)
+  last_seen      DateTime?
+  created_at     DateTime @default(now())
+
+  messages           Message[]       @relation("userMessages")
+  auth               Auth?
+  otps               Otp[]
+  sessions           Session[]
+  chatMemberships    ChatMember[]
+  messageStatus      MessageStatus[]
+  groupAdmin         GroupAdmin[]
+  notifications      Notification[]
+  messageVisibility  MessageVisibility[]
+  chatVisibility     ChatVisibility[]
+  blockedUsers       BlockedUser[]   @relation("blockedUsers")
+  blockedBy          BlockedUser[]   @relation("blockedByUsers")
+  pushSubscription   PushSubscription?
+}
+
+model Auth {
+  auth_id       Int       @id @default(autoincrement())
+  user_id       Int       @unique
+  password_hash String
+  last_login    DateTime?
+  refresh_token String?   @db.Text
+  user User @relation(fields: [user_id], references: [user_id])
+}
+
+model Otp {
+  otp_id     Int      @id @default(autoincrement())
+  user_id    Int
+  otp_code   String
+  otp_type   String   // 'login', 'register', 'password_reset'
+  expires_at DateTime
+  verified   Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id, otp_type, verified])
+}
+
+
+model Chat {
+  chat_id    Int      @id @default(autoincrement())
+  chat_type  String // 'personal' or 'group'
+  chat_name  String?
+  chat_image String?
+  description String? @db.Text
+  created_by Int?
+  created_at DateTime @default(now())
+  private_chat_key String? @db.VarChar(64)
+
+  messages Message[]
+  members  ChatMember[]
+  admins   GroupAdmin[]
+  chatVisibility ChatVisibility[]
+
+  @@unique([chat_type, private_chat_key])
+}
+
+model ChatMember {
+  chat_id   Int
+  user_id   Int
+  joined_at DateTime @default(now())
+  role      String   @default("member")
+  chat Chat @relation(fields: [chat_id], references: [chat_id])
+  user User @relation(fields: [user_id], references: [user_id])
+
+  @@id([chat_id, user_id])
+}
+
+model Message {
+  message_id   Int      @id @default(autoincrement())
+  chat_id      Int
+  sender_id    Int
+  message_text String? @db.Text
+  message_type String   @default("text")
+  created_at   DateTime @default(now())
+  is_reply     Boolean @default(false)
+  is_forward   Boolean @default(false)
+  referenced_message_id  Int?
+
+  chat           Chat                @relation(fields: [chat_id], references: [chat_id])
+  sender         User                @relation("userMessages", fields: [sender_id], references: [user_id])
+  referenced_message   Message?      @relation("MessageReference", fields: [referenced_message_id], references: [message_id])
+  replies        Message[]           @relation("MessageReference")
+  status         MessageStatus[]
+  attachments    Attachment[]
+  visibility     MessageVisibility[]
+}
+
+model MessageStatus {
+  message_id Int
+  user_id    Int
+  status     String   @default("sent")
+  updated_at DateTime @default(now())
+
+  message Message @relation(fields: [message_id], references: [message_id])
+  user    User    @relation(fields: [user_id], references: [user_id])
+
+  @@id([message_id, user_id])
+}
+
+model MessageVisibility {
+  message_id Int
+  user_id    Int
+  is_visible Boolean  @default(true)
+  hidden_at  DateTime?
+
+  message Message @relation(fields: [message_id], references: [message_id])
+  user    User    @relation(fields: [user_id], references: [user_id])
+
+  @@id([message_id, user_id])
+}
+
+model ChatVisibility {
+  chat_id    Int
+  user_id    Int
+  is_visible Boolean  @default(true)
+  is_archived Boolean @default(false)
+  hidden_at  DateTime?
+  archived_at DateTime?
+  pinned     Boolean  @default(false)
+
+  chat Chat @relation(fields: [chat_id], references: [chat_id], onDelete: Cascade)
+  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@id([chat_id, user_id])
+}
+
+model Attachment {
+  attachment_id     Int      @id @default(autoincrement())
+  message_id        Int
+  file_url          String
+  original_filename String?  // Original name from sender's device
+  file_type         String?
+  file_size         Int?
+  uploaded_at       DateTime @default(now())
+
+  message Message @relation(fields: [message_id], references: [message_id])
+}
+
+model GroupAdmin {
+  chat_id Int
+  user_id Int
+  role    String @default("admin")
+
+  chat Chat @relation(fields: [chat_id], references: [chat_id])
+  user User @relation(fields: [user_id], references: [user_id])
+
+  @@id([chat_id, user_id])
+}
+
+model Notification {
+  notification_id Int      @id @default(autoincrement())
+  user_id         Int
+  message         String
+  notification_type String? // 'message', 'group', 'mention', etc.
+  action_url      String?
+  is_read         Boolean  @default(false)
+  read_at         DateTime?
+  created_at      DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id])
+}
+
+model PushSubscription {
+  subscription_id Int      @id @default(autoincrement())
+  user_id         Int      @unique
+  endpoint        String   @db.Text
+  auth_key        String   @db.Text
+  p256dh_key      String   @db.Text
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  user User @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@index([user_id])
+}
+
+model Session {
+  session_id  Int      @id @default(autoincrement())
+  user_id     Int
+  device_info String?
+  ip_address  String?
+  last_active DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id])
+}
+
+model BlockedUser {
+  user_id         Int
+  blocked_user_id Int
+  blocked_at      DateTime @default(now())
+
+  user        User @relation("blockedUsers", fields: [user_id], references: [user_id])
+  blockedUser User @relation("blockedByUsers", fields: [blocked_user_id], references: [user_id])
+
+  @@id([user_id, blocked_user_id])
+}
